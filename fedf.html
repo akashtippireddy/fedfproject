@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tribal Artisan Empowerment</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #F9FAFB;
+      color: #0F172A;
+      line-height: 1.6;
+    }
+
+    /* Utility Classes */
+    .hidden { display: none !important; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    
+    /* Start Page */
+    #start {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FDF2F8, #FFF7ED, #FEF3C7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    #start .content {
+      max-width: 1000px;
+    }
+
+    #start .icon-bounce {
+      display: inline-block;
+      animation: bounce 2s infinite;
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    #start h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 800;
+      background: linear-gradient(to right, #EA580C, #EC4899, #9333EA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    #start .subtitle {
+      font-size: clamp(1.125rem, 3vw, 1.5rem);
+      color: #374151;
+      margin-bottom: 3rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: #1F2937;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: linear-gradient(to right, #F97316, #EC4899);
+      color: white;
+      border: none;
+      border-radius: 9999px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(249, 115, 22, 0.4);
+    }
+
+    /* Login Page */
+    #login {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #F9FAFB, #E5E7EB);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .login-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-card h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      color: #1F2937;
+    }
+
+    .login-card .subtitle {
+      text-align: center;
+      color: #6B7280;
+      margin-bottom: 2rem;
+      font-size: 0.875rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #D1D5DB;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #9333EA;
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.75rem;
+      background: #9333EA;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #7C3AED;
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+
+    .login-footer a {
+      color: #9333EA;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(to right, #78350F, #C2410C, #BE185D);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    header nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    header nav a, header nav button {
+      color: white;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header nav a:hover, header nav button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-badge {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #EF4444;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Marketplace */
+    #marketplace {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #F9FAFB, white);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(to right, #EA580C, #EC4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #4B5563;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 3rem 0;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: #E5E7EB;
+      color: #374151;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .section-intro {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-intro h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro p {
+      font-size: 1.25rem;
+      color: #4B5563;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-image {
+      transform: scale(1.1);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1F2937;
+    }
+
+    .card-description {
+      font-size: 0.875rem;
+      color: #6B7280;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .card-price {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #EA580C;
+    }
+
+    .btn-add-cart {
+      padding: 0.75rem 1.5rem;
+      background: #9333EA;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-add-cart:hover {
+      background: #7C3AED;
+    }
+
+    .artisan-role {
+      color: #EA580C;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    .skills-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .skills-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+
+    .skills-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #9333EA;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(to right, #FED7AA, #FBCFE8);
+      padding: 3rem 0;
+      text-align: center;
+      margin-top: 5rem;
+    }
+
+    footer p {
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+
+    footer .small {
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+
+    /* Cart Page */
+    #cart {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #F9FAFB, white);
+    }
+
+    .cart-header {
+      background: linear-gradient(to right, #78350F, #C2410C, #BE185D);
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .cart-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .cart-main {
+      padding: 3rem 0;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .empty-cart .icon {
+      font-size: 5rem;
+      color: #D1D5DB;
+      margin-bottom: 1rem;
+    }
+
+    .empty-cart h2 {
+      font-size: 2rem;
+      color: #6B7280;
+      margin-bottom: 1rem;
+    }
+
+    .empty-cart p {
+      color: #9CA3AF;
+      margin-bottom: 2rem;
+    }
+
+    .cart-table-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .cart-table th,
+    .cart-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .cart-table th {
+      background: #F9FAFB;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .cart-table td {
+      color: #1F2937;
+    }
+
+    .cart-table .price {
+      color: #EA580C;
+      font-weight: 600;
+    }
+
+    .btn-remove {
+      background: #EF4444;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background 0.3s;
+    }
+
+    .btn-remove:hover {
+      background: #DC2626;
+    }
+
+    .order-summary {
+      background: linear-gradient(135deg, #FFF7ED, #FCE7F3);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .order-summary h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    .order-total .amount {
+      color: #EA580C;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 1rem;
+      background: #16A34A;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 1rem;
+    }
+
+    .btn-checkout:hover {
+      background: #15803D;
+    }
+
+    .alert {
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      border-radius: 0.5rem;
+      padding: 1rem;
+    }
+
+    .alert-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1F2937;
+    }
+
+    .alert-description {
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+
+    /* Payment Page */
+    #payment {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #F9FAFB, white);
+    }
+
+    .payment-main {
+      padding: 3rem 0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .payment-summary {
+      background: linear-gradient(135deg, #FFF7ED, #FCE7F3);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .payment-items {
+      margin-bottom: 1rem;
+    }
+
+    .payment-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+    }
+
+    .payment-item .price {
+      color: #EA580C;
+      font-weight: 600;
+    }
+
+    .payment-total {
+      border-top: 2px solid rgba(0, 0, 0, 0.1);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .payment-total .amount {
+      color: #EA580C;
+    }
+
+    .payment-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .payment-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .payment-card .subtitle {
+      font-size: 0.875rem;
+      color: #6B7280;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: 1rem;
+      background: #16A34A;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 1.5rem;
+    }
+
+    .btn-pay:hover {
+      background: #15803D;
+    }
+
+    /* Confirmation Page */
+    #confirmation {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ECFDF5, #D1FAE5, #A7F3D0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    #confirmation .content {
+      max-width: 700px;
+    }
+
+    #confirmation .icon-bounce {
+      font-size: 6rem;
+      color: #16A34A;
+      margin-bottom: 2rem;
+      animation: bounce 2s infinite;
+    }
+
+    #confirmation h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: #15803D;
+      margin-bottom: 1rem;
+    }
+
+    #confirmation .subtitle {
+      font-size: 1.25rem;
+      color: #374151;
+      margin-bottom: 2rem;
+    }
+
+    #confirmation .info-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin: 2rem 0;
+      text-align: left;
+    }
+
+    #confirmation .info-card p {
+      color: #374151;
+      margin-bottom: 1rem;
+    }
+
+    #confirmation .info-card .small {
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      z-index: 9999;
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .toast .icon {
+      font-size: 1.5rem;
+      color: #16A34A;
+    }
+
+    .toast-content h4 {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .toast-content p {
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header nav a span,
+      header nav button span {
+        display: none;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-table {
+        font-size: 0.875rem;
+      }
+
+      .cart-table th,
+      .cart-table td {
+        padding: 0.75rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Start Page -->
+  <section id="start">
+    <div class="content">
+      <div class="icon-bounce">✨</div>
+      <h1>Tribal Artisan Empowerment</h1>
+      <p class="subtitle">Preserving heritage • Empowering communities • Sharing culture</p>
+      
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon">❤</div>
+          <h3>Authentic Crafts</h3>
+          <p>Handmade with love and tradition</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">👥</div>
+          <h3>Support Artisans</h3>
+          <p>Direct impact on communities</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">✨</div>
+          <h3>Cultural Heritage</h3>
+          <p>Preserving ancient techniques</p>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="showPage('login')">Get Started</button>
+      <p style="margin-top: 2rem; font-size: 0.875rem; color: #6B7280;">
+        Join us in supporting traditional craftsmanship and empowering tribal communities
+      </p>
+    </div>
+  </section>
+
+  <!-- Login Page -->
+  <section id="login" class="hidden">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Login to access the marketplace</p>
+      <form onsubmit="event.preventDefault(); showPage('marketplace')">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn-submit">Login</button>
+      </form>
+      <div class="login-footer">
+        <p>New here? <a onclick="showPage('marketplace')">Continue as Guest</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace Page -->
+  <section id="marketplace" class="hidden">
+    <header>
+      <div class="container">
+        <h1>Tribal Artisan Marketplace</h1>
+        <nav>
+          <button onclick="scrollToSection('collections')">
+            <span>Collections</span>
+          </button>
+          <button onclick="scrollToSection('artisans')">
+            <span>Artisans</span>
+          </button>
+          <button class="cart-badge" onclick="showPage('cart')">
+            🛒 <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button onclick="showPage('start')">
+            🚪 <span>Logout</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="container">
+        <h1>Discover Authentic Crafts</h1>
+        <p>Every purchase supports artisan families and preserves centuries-old traditions</p>
+      </div>
+    </div>
+
+    <div class="section" id="collections">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Collections</h2>
+          <span class="badge">9 Items</span>
+        </div>
+        <div class="grid" id="productsGrid">
+          <!-- Products will be loaded here by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="artisans">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Meet Our Artisans</h2>
+          <p>The talented craftspeople behind each masterpiece</p>
+        </div>
+        <div class="grid" id="artisansGrid">
+          <!-- Artisans will be loaded here by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 Tribal Artisan Empowerment</p>
+        <p class="small">Preserving heritage, one craft at a time</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Cart Page -->
+  <section id="cart" class="hidden">
+    <div class="cart-header">
+      <div class="container">
+        <h1>Your Shopping Cart</h1>
+        <button class="btn-back" onclick="showPage('marketplace')">
+          ← Back to Shop
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-main container">
+      <div id="cartContent">
+        <!-- Cart content will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Page -->
+  <section id="payment" class="hidden">
+    <div class="cart-header">
+      <div class="container">
+        <h1>Payment</h1>
+        <button class="btn-back" onclick="showPage('cart')">
+          ← Back to Cart
+        </button>
+      </div>
+    </div>
+
+    <div class="payment-main container">
+      <div class="payment-summary">
+        <h3>Order Total</h3>
+        <div class="payment-items" id="paymentItems">
+          <!-- Payment items will be loaded here -->
+        </div>
+      </div>
+
+      <div class="payment-card">
+        <h3>💳 Payment Details</h3>
+        <p class="subtitle">Enter your payment information securely</p>
+        <form onsubmit="event.preventDefault(); completePayment()">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="16" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expiry">Expiry Date</label>
+              <input type="text" id="expiry" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+              <label for="cvv">CVV</label>
+              <input type="password" id="cvv" placeholder="123" maxlength="3" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-pay" id="payButton">Pay Now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmation Page -->
+  <section id="confirmation" class="hidden">
+    <div class="content">
+      <div class="icon-bounce">✅</div>
+      <h1>Payment Successful!</h1>
+      <p class="subtitle">Thank you for supporting our tribal artisans</p>
+      
+      <div class="info-card">
+        <p><strong>✨ Your order has been placed successfully</strong> and will be carefully handcrafted by our artisans.</p>
+        <p class="small">You're helping preserve centuries-old traditions and supporting artisan families directly.</p>
+      </div>
+
+      <button class="btn-primary" onclick="showPage('marketplace')">Back to Marketplace</button>
+      
+      <p style="margin-top: 2rem; font-size: 0.875rem; color: #6B7280;">
+        We'll send you a confirmation email with your order details
+      </p>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <div class="icon">✅</div>
+    <div class="toast-content">
+      <h4 id="toastTitle">Success</h4>
+      <p id="toastDescription">Item added to cart</p>
+    </div>
+  </div>
+
+  <script>
+    // Data
+    const products = [
+      {
+        id: 1,
+        name: 'Textile Weaving',
+        price: 1500,
+        image: 'https://i.pinimg.com/736x/2b/60/5a/2b605a2f49dac9e0ff62b5fabf1f970e.jpg',
+        description: 'Hand-woven traditional textiles with intricate patterns',
+      },
+      {
+        id: 2,
+        name: 'Clay Pottery',
+        price: 900,
+        image: 'https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/6720431f7b5ddf0161843939/1.png',
+        description: 'Eco-friendly pottery crafted with ancient techniques',
+      },
+      {
+        id: 3,
+        name: 'Beaded Jewelry',
+        price: 1200,
+        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800',
+        description: 'Colorful beaded jewelry with cultural significance',
+      },
+      {
+        id: 4,
+        name: 'Wooden Carving',
+        price: 2200,
+        image: 'https://images.unsplash.com/photo-1759773596844-8d350a558966?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+        description: 'Intricately carved wooden sculptures and decorative pieces',
+      },
+      {
+        id: 5,
+        name: 'Woven Basket',
+        price: 750,
+        image: 'https://images.unsplash.com/photo-1699800751646-6e0584f004f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+        description: 'Handcrafted baskets using traditional weaving techniques',
+      },
+      {
+        id: 6,
+        name: 'Leather Craft',
+        price: 1800,
+        image: 'https://images.unsplash.com/photo-1638410644502-e622c5c11e61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+        description: 'Premium leather goods with traditional embossing',
+      },
+      {
+        id: 7,
+        name: 'Metal Art',
+        price: 2500,
+        image: 'https://images.unsplash.com/photo-1532966404682-9d131a1071f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+        description: 'Hand-forged metal artwork and decorative items',
+      },
+      {
+        id: 8,
+        name: 'Handwoven Rug',
+        price: 3500,
+        image: 'https://images.unsplash.com/photo-1761639502675-442d396c516f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+        description: 'Beautiful handwoven rugs with traditional patterns',
+      },
+      {
+        id: 9,
+        name: 'Bamboo Craft',
+        price: 650,
+        image: 'https://images.unsplash.com/photo-1737740068972-d3457e694bac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+        description: 'Sustainable bamboo crafts and household items',
+      },
+      {
+        id: 10,
+        name: 'Toys',
+        price: 150,
+        image: 'https://cdn.shopify.com/s/files/1/0155/8131/files/X2A6954_480x_84a78373-f825-4aac-9414-5293405d219b_480x480.webp?v=1683273957',
+        description: 'Hand-woven traditional toy ',
+      }
+    ];
+
+    const artisans = [
+      {
+        id: 1,
+        name: 'Lakshmi Devi',
+        role: 'Weaver',
+        image: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=800',
+        skills: ['Ikat weaving', '20 yrs exp', 'Mentor'],
+      },
+      {
+        id: 2,
+        name: 'Raju Kumar',
+        role: 'Potter',
+        image: 'https://images.unsplash.com/photo-1544717302-de2939b7ef71?q=80&w=800',
+        skills: ['Blue pottery', 'Eco-friendly', 'Trained 50+'],
+      },
+      {
+        id: 3,
+        name: 'Anika Sen',
+        role: 'Jewelry Maker',
+        image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800',
+        skills: ['Beadwork', 'Award-winning', 'Modern touch'],
+      },
+    ];
+
+    // Cart Management
+    function getCart() {
+      const cartStr = localStorage.getItem('cart');
+      return cartStr ? JSON.parse(cartStr) : [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function addToCart(name, price) {
+      const cart = getCart();
+      cart.push({ item: name, price: price });
+      saveCart(cart);
+      showToast(name + ' added to cart!', '₹' + price);
+    }
+
+    function removeFromCart(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function clearCart() {
+      localStorage.removeItem('cart');
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const cart = getCart();
+      const countEl = document.getElementById('cartCount');
+      if (countEl) {
+        countEl.textContent = cart.length;
+      }
+    }
+
+    // Page Navigation
+    function showPage(pageId) {
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => section.classList.add('hidden'));
+      
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+      }
+      
+      window.scrollTo(0, 0);
+
+      // Load page-specific content
+      if (pageId === 'marketplace') {
+        loadProducts();
+        loadArtisans();
+      } else if (pageId === 'cart') {
+        renderCart();
+      } else if (pageId === 'payment') {
+        renderPayment();
+      }
+      
+      updateCartCount();
+    }
+
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Load Products
+    function loadProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = products.map(product => `
+        <div class="card">
+          <img src="${product.image}" alt="${product.name}" class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">${product.name}</h3>
+            <p class="card-description">${product.description}</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">₹${product.price}</span>
+            <button class="btn-add-cart" onclick="addToCart('${product.name}', ${product.price})">
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Load Artisans
+    function loadArtisans() {
+      const grid = document.getElementById('artisansGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = artisans.map(artisan => `
+        <div class="card">
+          <img src="${artisan.image}" alt="${artisan.name}" class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">${artisan.name}</h3>
+            <p class="artisan-role">${artisan.role}</p>
+            <ul class="skills-list">
+              ${artisan.skills.map(skill => <li>${skill}</li>).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Cart
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartContent');
+      
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart">
+            <div class="icon">🛍</div>
+            <h2>Your cart is empty</h2>
+            <p>Add some beautiful crafts to get started</p>
+            <button class="btn-primary" onclick="showPage('marketplace')">Continue Shopping</button>
+          </div>
+        `;
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      container.innerHTML = `
+        <div class="cart-table-card">
+          <h3 class="card-title">Cart Items (${cart.length})</h3>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cart.map((item, index) => `
+                <tr>
+                  <td>${item.item}</td>
+                  <td class="price">₹${item.price}</td>
+                  <td>
+                    <button class="btn-remove" onclick="removeFromCart(${index})">Remove</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div class="order-total">
+            <span>Total:</span>
+            <span class="amount">₹${total}</span>
+          </div>
+          <button class="btn-checkout" onclick="proceedToPayment()">Proceed to Payment</button>
+        </div>
+
+        <div class="alert">
+          <div class="alert-title">Supporting Artisans</div>
+          <div class="alert-description">
+            Your purchase directly supports tribal artisan families and helps preserve
+            traditional craftsmanship for future generations.
+          </div>
+        </div>
+      `;
+    }
+
+    function proceedToPayment() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      showPage('payment');
+    }
+
+    // Render Payment
+    function renderPayment() {
+      const cart = getCart();
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      
+      const itemsContainer = document.getElementById('paymentItems');
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="payment-item">
+          <span>${item.item}</span>
+          <span class="price">₹${item.price}</span>
+        </div>
+      `).join('') + `
+        <div class="payment-total">
+          <span>Total:</span>
+          <span class="amount">₹${total}</span>
+        </div>
+      `;
+
+      const payButton = document.getElementById('payButton');
+      payButton.textContent = Pay ₹${total};
+    }
+
+    function completePayment() {
+      clearCart();
+      showPage('confirmation');
+    }
+
+    // Toast Notification
+    function showToast(title, description) {
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastDescription = document.getElementById('toastDescription');
+      
+      toastTitle.textContent = title;
+      toastDescription.textContent = description;
+      
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      showPage('start');
+    });
+  </script>
+</body>
+</html>
